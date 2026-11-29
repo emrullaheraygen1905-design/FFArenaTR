@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FFArenaTR - Free Fire Turnuva</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a12;color:#fff;padding:16px}
+header{text-align:center;padding:20px 0}
+header h1{font-size:36px;color:#ff2d55}
+header p{color:#aaa;margin-top:6px}
+.card{background:#161625;border:1px solid #2a2a44;border-radius:16px;padding:16px;margin:14px 0}
+h2{font-size:19px;margin-bottom:10px}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f1e;color:#fff}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#ff2d55;color:#fff;font-weight:800;font-size:16px;margin-top:8px}
+button.green{background:#00c853}
+.team{background:#0f0f1e;padding:10px;border-radius:10px;margin:8px 0;border-left:4px solid #ff2d55}
+.small{color:#aaa;font-size:13px;line-height:1.5}
+.center{text-align:center}
+#count{font-size:26px;font-weight:900;color:#ffd60a}
+</style>
+</head>
+<body>
+<header>
+<h1>FFArenaTR 🔴</h1>
+<p>Türkiye'nin En Sistemli Free Fire Arenası</p>
+<p id="count">Turnuvaya: Hesaplanıyor...</p>
+<p class="small">Her Cumartesi 20:00 • 4 As + 1 Yedek</p>
+</header>
+
+<div class="card">
+<h2>🔥 Takım Kaydı</h2>
+<input id="teamName" placeholder="Takım Adı (Örn: Aslanlar)">
+<input id="captain" placeholder="Kaptan Free Fire ID">
+<input id="p1" placeholder="Oyuncu 1 ID">
+<input id="p2" placeholder="Oyuncu 2 ID">
+<input id="p3" placeholder="Oyuncu 3 ID">
+<input id="p4" placeholder="Yedek Oyuncu ID (Zorunlu)">
+<input id="wp" placeholder="WhatsApp Numaran">
+<button onclick="saveTeam()">KAYIT OL →</button>
+<p class="small" id="msg"></p>
+</div>
+
+<div class="card">
+<h2>🏆 Kayıtlı Takımlar</h2>
+<div id="list"><p class="small">Henüz takım yok, ilk sen ol!</p></div>
+</div>
+
+<div class="card">
+<h2>📜 Kurallar</h2>
+<p class="small">1. 4 as + 1 yedek zorunlu<br>2. Hile yapan takım diskalifiye olur<br>3. 10 dk geç kalan elenir<br>4. Oda ID ve şifre sadece kayıtlı kaptana verilir</p>
+</div>
+
+<div class="card center">
+<h2>👑 Patron Paneli</h2>
+<input id="pass" type="password" placeholder="Patron Şifresi">
+<button class="green" onclick="admin()">Panele Gir</button>
+<div id="adminBox"></div>
+</div>
+
+<script>
+let teams = JSON.parse(localStorage.getItem('ffa_teams')||'[]');
+function render(){
+  let el=document.getElementById('list');
+  if(!teams.length){el.innerHTML='<p class="small">Henüz takım yok, ilk sen ol!</p>';return;}
+  el.innerHTML=teams.map((t,i)=>`<div class="team"><b>${i+1}. ${t.team}</b><br><span class="small">Kaptan: ${t.captain} • Oyuncular: ${t.p1}, ${t.p2}, ${t.p3} • Yedek: ${t.p4}</span></div>`).join('');
+}
+function saveTeam(){
+  let t={team:teamName.value,captain:captain.value,p1:p1.value,p2:p2.value,p3:p3.value,p4:p4.value,wp:wp.value};
+  if(!t.team||!t.captain||!t.p1||!t.p2||!t.p3||!t.p4){msg.innerText='Kanka hepsini doldur, yedek de zorunlu!';return;}
+  teams.push(t); localStorage.setItem('ffa_teams',JSON.stringify(teams));
+  msg.innerText='Kayıt başarılı! Takımın listeye eklendi ✅'; render();
+}
+function admin(){
+  if(pass.value!=='1905'){adminBox.innerHTML='<p class="small">Şifre yanlış!</p>';return;}
+  adminBox.innerHTML='<h3 style="margin-top:10px">Kayıtlar ('+teams.length+')</h3>'+teams.map(t=>`<p class="small">${t.team} - ${t.captain} - WP: ${t.wp}</p>`).join('')+'<p class="small" style="margin-top:10px">Oda ID: 884455 • Şifre: FF2026</p>';
+}
+function timer(){
+  let now=new Date(); let target=new Date(); target.setHours(20,0,0,0);
+  if(now>target) target.setDate(target.getDate()+7);
+  // Cumartesiye ayarla
+  while(target.getDay()!==6) target.setDate(target.getDate()+1);
+  let diff=target-now; let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  document.getElementById('count').innerText=`Turnuvaya: ${d}g ${h}s ${m}dk ${s}sn`;
+}
+render(); setInterval(timer,1000); timer();
+</script>
+</body>
+</html>
