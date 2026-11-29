@@ -3,88 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FFArenaTR - Free Fire Turnuva</title>
+<title>FFArenaTR</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a12;color:#fff;padding:16px}
-header{text-align:center;padding:20px 0}
-header h1{font-size:36px;color:#ff2d55}
-header p{color:#aaa;margin-top:6px}
-.card{background:#161625;border:1px solid #2a2a44;border-radius:16px;padding:16px;margin:14px 0}
-h2{font-size:19px;margin-bottom:10px}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f0f1e;color:#fff}
-button{width:100%;padding:13px;border:0;border-radius:12px;background:#ff2d55;color:#fff;font-weight:800;font-size:16px;margin-top:8px}
-button.green{background:#00c853}
-.team{background:#0f0f1e;padding:10px;border-radius:10px;margin:8px 0;border-left:4px solid #ff2d55}
-.small{color:#aaa;font-size:13px;line-height:1.5}
-.center{text-align:center}
-#count{font-size:26px;font-weight:900;color:#ffd60a}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif !important}
+  body{background:#080808;color:white}
+  .ff-head{background:#d40000;padding:20px;text-align:center}
+  .ff-head h1{font-size:34px;color:white;font-weight:900}
+  .ff-hero{padding:35px 20px 10px;text-align:center;background:linear-gradient(180deg,#d40000,#080808)}
+  .ff-count{font-size:24px;font-weight:bold;background:#000;padding:12px;border-radius:10px;border:1px solid #ff0000;margin:15px 0;color:white}
+  .ff-box{margin:20px auto;max-width:800px;padding:20px;background:#141414;border-radius:15px;border:1px solid #2a2a2a;color:white}
+  .ff-box input,.ff-box select,.ff-box textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#000;color:white;font-family:'Inter',Arial,sans-serif}
+  .ff-btn{width:100%;padding:14px;background:#ff0000;color:white;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+  .ff-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #222;color:white}
+  .ff-oda{background:#000;border:2px dashed #ff0000;padding:20px;border-radius:12px;text-align:center;color:white}
+  .ff-oda b{font-size:22px;color:#ff2a2a}
+  .ff-wp{display:block;background:#25D366;color:#fff!important;text-align:center;padding:15px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:16px;margin:12px 0}
+  .ff-baglanti{font-size:12px;text-align:center;padding:8px;background:#111;color:#00ff88;border-radius:8px;margin:10px auto;max-width:800px}
 </style>
 </head>
 <body>
-<header>
-<h1>FFArenaTR 🔴</h1>
-<p>Türkiye'nin En Sistemli Free Fire Arenası</p>
-<p id="count">Turnuvaya: Hesaplanıyor...</p>
-<p class="small">Her Cumartesi 20:00 • 4 As + 1 Yedek</p>
-</header>
 
-<div class="card">
-<h2>🔥 Takım Kaydı</h2>
-<input id="teamName" placeholder="Takım Adı (Örn: Aslanlar)">
-<input id="captain" placeholder="Kaptan Free Fire ID">
-<input id="p1" placeholder="Oyuncu 1 ID">
-<input id="p2" placeholder="Oyuncu 2 ID">
-<input id="p3" placeholder="Oyuncu 3 ID">
-<input id="p4" placeholder="Yedek Oyuncu ID (Zorunlu)">
-<input id="wp" placeholder="WhatsApp Numaran">
-<button onclick="saveTeam()">KAYIT OL →</button>
-<p class="small" id="msg"></p>
+<div class="ff-head"><h1>FFArenaTR 🔴</h1><p>Türkiye'nin En Sistemli Free Fire Arenası</p><p style="font-size:12px;color:#ffcccc;margin-top:8px">Resmi Garena sitesi değildir - Hayran Turnuvasıdır</p></div>
+<div class="ff-baglanti" id="baglantiDurum">🌐 İnternete bağlanılıyor...</div>
+<div class="ff-hero" style="max-width:800px;margin:0 auto">
+  <h2 id="turnuvaBaslik">BU HAFTANIN TAKIM TURNUVASI</h2>
+  <div class="ff-count" id="sayac">Yükleniyor...</div>
+  <p style="color:#ddd;font-size:14px" id="turnuvaTarihYazi">4 As + 1 Yedek = 5 Kişilik Takımınla Gel!</p>
+  <a href="#" id="wpHero" target="_blank" class="ff-wp">💬 WHATSAPP KANALINA KATIL</a>
 </div>
 
-<div class="card">
-<h2>🏆 Kayıtlı Takımlar</h2>
-<div id="list"><p class="small">Henüz takım yok, ilk sen ol!</p></div>
+<div class="ff-box" style="border:2px solid #ff0000">
+  <h3>📝 Takım Hesabı</h3>
+  <div style="display:flex;gap:10px;margin-bottom:15px">
+    <div id="tabKayit" onclick="sekmeDegistir('kayit')" style="flex:1;padding:12px;text-align:center;border-radius:10px;background:#ff0000;cursor:pointer;font-weight:bold">KAYIT OL</div>
+    <div id="tabGiris" onclick="sekmeDegistir('giris')" style="flex:1;padding:12px;text-align:center;border-radius:10px;background:#222;cursor:pointer;font-weight:bold">GİRİŞ YAP</div>
+  </div>
+  <div id="formKayit">
+    <input type="text" id="kTakim" placeholder="Takım Adı" />
+    <input type="text" id="kLider" placeholder="Takım Lideri - Oyun Adı" />
+    <input type="text" id="kOyuncu2" placeholder="2. Oyuncu - Oyun Adı" />
+    <input type="text" id="kOyuncu3" placeholder="3. Oyuncu - Oyun Adı" />
+    <input type="text" id="kOyuncu4" placeholder="4. Oyuncu - Oyun Adı" />
+    <input type="text" id="kYedek" placeholder="Yedek Oyuncu" />
+    <input type="text" id="kFFID" placeholder="Liderin Free Fire ID'si" />
+    <input type="text" id="kInsta" placeholder="Lider Instagram" />
+    <input type="password" id="kSifre" placeholder="Takım Şifresi Oluştur" />
+    <button class="ff-btn" onclick="kayitOl()">TAKIMIMI KAYDET 🔥</button>
+  </div>
+  <div id="formGiris" style="display:none">
+    <input type="text" id="gTakim" placeholder="Takım Adı" />
+    <input type="password" id="gSifre" placeholder="Takım Şifresi" />
+    <button class="ff-btn" onclick="girisYap()">GİRİŞ YAP 🔓</button>
+    <p id="girisHata" style="color:#ff2a2a;font-size:13px;margin-top:8px;display:none">❌ Takım adı veya şifre yanlış!</p>
+    <div id="girisBasarili" style="display:none;margin-top:15px;background:#000;border:1px solid #00ff88;padding:15px;border-radius:10px">
+      <p style="color:#00ff88;font-weight:bold">✅ Hoş geldin <span id="hosgeldinAd"></span>!</p>
+      <p style="font-size:13px;color:#ccc;margin-top:6px" id="girisBilgi"></p>
+      <button class="ff-btn" style="background:#333;margin-top:10px" onclick="cikisYap()">ÇIKIŞ YAP</button>
+    </div>
+    <div id="patronPanel" style="display:none;margin-top:15px;background:#1a1000;border:2px solid #ffaa00;padding:15px;border-radius:12px">
+      <p style="color:#ffaa00;font-weight:bold;font-size:18px">👑 Hoş geldin Patron!</p>
+      <p style="color:#ffaa00;font-weight:bold;margin:15px 0 8px">📧 İLETİŞİM AYARLARI</p>
+      <input type="text" id="pEmail" placeholder="E-posta adresin" />
+      <input type="text" id="pInstagram" placeholder="Instagram adresin - Örn: @ffarenatr" />
+      <button class="ff-btn" style="background:#ffaa00;color:#000" onclick="iletisimKaydet()">İLETİŞİMİ KAYDET 📧</button>
+      <p style="color:#ffaa00;font-weight:bold;margin:15px 0 8px">💬 WHATSAPP KANAL LİNKİ</p>
+      <input type="text" id="pWhatsapp" placeholder="https://whatsapp.com/channel/..." />
+      <button class="ff-btn" style="background:#25D366" onclick="wpKaydet()">WHATSAPP LİNKİNİ KAYDET 💬</button>
+      <p style="color:#ffaa00;font-weight:bold;margin:15px 0 8px">⏰ ZAMANLAYICI AYARLA</p>
+      <input type="text" id="pBaslik" placeholder="Turnuva Başlığı" />
+      <input type="datetime-local" id="pTarih" />
+      <button class="ff-btn" style="background:#ffaa00;color:#000" onclick="zamanKaydet()">ZAMANI KAYDET ⏰</button>
+      <p style="color:#ffaa00;font-weight:bold;margin:15px 0 8px">🔒 ODA AYARLA</p>
+      <input type="text" id="pOdaID" placeholder="Oda ID" />
+      <input type="text" id="pOdaSifre" placeholder="Oda Şifresi" />
+      <button class="ff-btn" style="background:#ffaa00;color:#000" onclick="odaKaydet()">ODAYI KAYDET 🔒</button>
+      <p style="color:#ffaa00;font-weight:bold;margin:15px 0 8px">⚔️ TAKIM EKLE</p>
+      <input type="text" id="yeniTakim" placeholder="Takım Adı Ekle" />
+      <input type="number" id="yeniPuan" placeholder="Puan" />
+      <button class="ff-btn" onclick="takimEkle()">TAKIMI EKLE +</button>
+      <div id="adminListe" style="margin-top:15px"></div>
+      <button class="ff-btn" style="background:#333;margin-top:10px" onclick="tumunuSil()">TÜM TAKIMLARI SİL</button>
+      <button class="ff-btn" style="background:#333;margin-top:10px" onclick="cikisYap()">ÇIKIŞ YAP</button>
+    </div>
+  </div>
 </div>
 
-<div class="card">
-<h2>📜 Kurallar</h2>
-<p class="small">1. 4 as + 1 yedek zorunlu<br>2. Hile yapan takım diskalifiye olur<br>3. 10 dk geç kalan elenir<br>4. Oda ID ve şifre sadece kayıtlı kaptana verilir</p>
+<div class="ff-box">
+  <h3>🔒 Oda Bilgisi - Şifreli</h3>
+  <input type="password" id="odaSifre" placeholder="Oda Şifresini Gir" />
+  <button class="ff-btn" onclick="odaAc()">ODAYI GÖSTER 🔓</button>
+  <p id="sifreHata" style="color:#ff2a2a;font-size:13px;margin-top:8px;display:none">❌ Şifre yanlış kanka!</p>
+  <div id="odaIcerik" style="display:none;margin-top:15px"><div class="ff-oda"><p>Oda ID</p><b id="gosterOdaID">12345678</b><p style="margin-top:12px">Oda Şifresi</p><b id="gosterOdaSifre">FF2026</b></div></div>
 </div>
 
-<div class="card center">
-<h2>👑 Patron Paneli</h2>
-<input id="pass" type="password" placeholder="Patron Şifresi">
-<button class="green" onclick="admin()">Panele Gir</button>
-<div id="adminBox"></div>
-</div>
+<div class="ff-box"><h3>⚔️ Takım Sıralaması - <span id="takimSayisi">0</span> / 50 Takım</h3><div id="siralamaListe"><p style="color:#888;font-size:13px">Henüz takım eklenmedi.</p></div></div>
+
+<div class="ff-box"><h3>❓ FFArenaTR Nedir?</h3><p style="font-size:14px;line-height:1.6;color:#ddd">FFArenaTR, 4 as + 1 yedek oyuncudan oluşan Takımların yarıştığı, Türkiye geneli Free Fire arenasıdır.</p><div style="background:#000;padding:12px;border-radius:10px;margin-top:10px;line-height:1.6;font-size:14px"><b style="color:#ff2a2a">📜 TAKIM KURALLARI</b><br>1. Takım 4 as oyuncu olmak zorunda.<br>2. Hile kullanan Takım direkt elenir.<br>3. Maça 10 dakika geç kalan Takım elenir.</div><a href="#" id="wpAlt" target="_blank" class="ff-wp">💬 WHATSAPP KANALINA KATIL</a><p style="font-size:11px;color:#777;text-align:center;margin-top:10px">Bu site Garena'nın resmi sitesi değildir. Free Fire, Garena'nın tescilli markasıdır.</p></div>
+
+<div class="ff-box" id="iletisimBox" style="border:2px solid #ffaa00;text-align:center"><h3 style="color:#ffaa00">📞 Bize Ulaş</h3><p id="iletisimEmail" style="font-size:14px;margin:8px 0;color:#ddd">📧 E-posta: Henüz eklenmedi</p><p id="iletisimInsta" style="font-size:14px;margin:8px 0;color:#ddd">📸 Instagram: Henüz eklenmedi</p><a href="#" id="iletisimInstaLink" target="_blank" style="display:none;background:#E1306C;color:#fff;padding:12px;border-radius:10px;font-weight:bold;text-decoration:none;margin-top:10px">📸 INSTAGRAM'A GİT</a></div>
 
 <script>
-let teams = JSON.parse(localStorage.getItem('ffa_teams')||'[]');
-function render(){
-  let el=document.getElementById('list');
-  if(!teams.length){el.innerHTML='<p class="small">Henüz takım yok, ilk sen ol!</p>';return;}
-  el.innerHTML=teams.map((t,i)=>`<div class="team"><b>${i+1}. ${t.team}</b><br><span class="small">Kaptan: ${t.captain} • Oyuncular: ${t.p1}, ${t.p2}, ${t.p3} • Yedek: ${t.p4}</span></div>`).join('');
+const NPOINT = "https://api.npoint.io/dea3227f410cc3886ae0";
+let hesaplar=[];let takimlar=[];let ayarlar={baslik:"BU HAFTANIN TAKIM TURNUVASI",tarih:"",odaID:"12345678",odaSifre:"FF2026",whatsapp:"https://whatsapp.com/channel/0029VaFFArenaTR",email:"",instagram:""};
+let hedefTarih=null;
+async function veriyiCek(){try{let r=await fetch(NPOINT);let d=await r.json();if(d.hesaplar)hesaplar=d.hesaplar;if(d.takimlar)takimlar=d.takimlar;if(d.ayarlar)ayarlar=d.ayarlar;document.getElementById("baglantiDurum").innerText="✅ İnternete bağlı";}catch(e){document.getElementById("baglantiDurum").innerText="⚠️ İnternet yok";}ayarlariUygula();listele();}
+async function veriyiKaydet(){document.getElementById("baglantiDurum").innerText="⏳ Kaydediliyor...";try{await fetch(NPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({hesaplar,takimlar,ayarlar})});document.getElementById("baglantiDurum").innerText="✅ Kaydedildi";}catch(e){document.getElementById("baglantiDurum").innerText="❌ Kaydedilemedi";}}
+function sekmeDegistir(tip){if(tip==='kayit'){document.getElementById("formKayit").style.display="block";document.getElementById("formGiris").style.display="none";}else{document.getElementById("formKayit").style.display="none";document.getElementById("formGiris").style.display="block";}}
+function ayarlariUygula(){
+document.getElementById("turnuvaBaslik").innerText=ayarlar.baslik;
+document.getElementById("gosterOdaID").innerText=ayarlar.odaID;
+document.getElementById("gosterOdaSifre").innerText=ayarlar.odaSifre;
+let wp=ayarlar.whatsapp||"#";document.getElementById("wpHero").href=wp;document.getElementById("wpAlt").href=wp;
+if(document.getElementById("pWhatsapp"))document.getElementById("pWhatsapp").value=ayarlar.whatsapp||"";
+if(document.getElementById("pEmail"))document.getElementById("pEmail").value=ayarlar.email||"";
+if(document.getElementById("pInstagram"))document.getElementById("pInstagram").value=ayarlar.instagram||"";
+document.getElementById("iletisimEmail").innerText="📧 E-posta: "+(ayarlar.email||"Henüz eklenmedi");
+document.getElementById("iletisimInsta").innerText="📸 Instagram: "+(ayarlar.instagram||"Henüz eklenmedi");
+let instaLink=document.getElementById("iletisimInstaLink");
+if(ayarlar.instagram){let kul=ayarlar.instagram.replace("@","").trim();instaLink.href="https://instagram.com/"+kul;instaLink.style.display="block";instaLink.innerText="📸 "+ayarlar.instagram+" - INSTAGRAM'A GİT";}else{instaLink.style.display="none";}
+if(ayarlar.tarih){hedefTarih=new Date(ayarlar.tarih);let t=new Date(ayarlar.tarih);document.getElementById("turnuvaTarihYazi").innerText="Turnuva: "+t.toLocaleDateString("tr-TR")+" - "+t.toLocaleTimeString("tr-TR",{hour:'2-digit',minute:'2-digit'});}else{let simdi=new Date();let h=new Date(simdi);h.setHours(20,0,0,0);let gun=(6-simdi.getDay()+7)%7;if(gun===0&&simdi.getHours()>=20)gun=7;h.setDate(simdi.getDate()+gun);hedefTarih=h;}
+if(document.getElementById("pBaslik")){document.getElementById("pBaslik").value=ayarlar.baslik;document.getElementById("pTarih").value=ayarlar.tarih;document.getElementById("pOdaID").value=ayarlar.odaID;document.getElementById("pOdaSifre").value=ayarlar.odaSifre;}
 }
-function saveTeam(){
-  let t={team:teamName.value,captain:captain.value,p1:p1.value,p2:p2.value,p3:p3.value,p4:p4.value,wp:wp.value};
-  if(!t.team||!t.captain||!t.p1||!t.p2||!t.p3||!t.p4){msg.innerText='Kanka hepsini doldur, yedek de zorunlu!';return;}
-  teams.push(t); localStorage.setItem('ffa_teams',JSON.stringify(teams));
-  msg.innerText='Kayıt başarılı! Takımın listeye eklendi ✅'; render();
-}
-function admin(){
-  if(pass.value!=='1905'){adminBox.innerHTML='<p class="small">Şifre yanlış!</p>';return;}
-  adminBox.innerHTML='<h3 style="margin-top:10px">Kayıtlar ('+teams.length+')</h3>'+teams.map(t=>`<p class="small">${t.team} - ${t.captain} - WP: ${t.wp}</p>`).join('')+'<p class="small" style="margin-top:10px">Oda ID: 884455 • Şifre: FF2026</p>';
-}
-function timer(){
-  let now=new Date(); let target=new Date(); target.setHours(20,0,0,0);
-  if(now>target) target.setDate(target.getDate()+7);
-  // Cumartesiye ayarla
-  while(target.getDay()!==6) target.setDate(target.getDate()+1);
-  let diff=target-now; let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-  document.getElementById('count').innerText=`Turnuvaya: ${d}g ${h}s ${m}dk ${s}sn`;
-}
-render(); setInterval(timer,1000); timer();
+async function iletisimKaydet(){ayarlar.email=document.getElementById("pEmail").value.trim();ayarlar.instagram=document.getElementById("pInstagram").value.trim();await veriyiKaydet();ayarlariUygula();alert("İletişim kaydedildi! 📧");}
+async function wpKaydet(){let link=document.getElementById("pWhatsapp").value.trim();if(!link){alert("Link yapıştır kanka!");return;}ayarlar.whatsapp=link;await veriyiKaydet();ayarlariUygula();alert("WhatsApp linki kaydedildi! 💬");}
+async function zamanKaydet(){ayarlar.baslik=document.getElementById("pBaslik").value||"BU HAFTANIN TAKIM TURNUVASI";ayarlar.tarih=document.getElementById("pTarih").value;await veriyiKaydet();ayarlariUygula();alert("Zaman kaydedildi! ✅");}
+async function odaKaydet(){ayarlar.odaID=document.getElementById("pOdaID").value||"12345678";ayarlar.odaSifre=document.getElementById("pOdaSifre").value||"FF2026";await veriyiKaydet();ayarlariUygula();alert("Oda kaydedildi! 🔒");}
+async function kayitOl(){let takim=document.getElementById("kTakim").value.trim();let sifre=document.getElementById("kSifre").value;let lider=document.getElementById("kLider").value;let ffid=document.getElementById("kFFID").value;let insta=document.getElementById("kInsta").value;if(!takim||!sifre){alert("Takım adı ve şifre yaz!");return;}if(hesaplar.find(h=>h.takim.toLowerCase()===takim.toLowerCase())){alert("Bu takım adı zaten alınmış!");return;}hesaplar.push({takim:takim,sifre:sifre,lider:lider,ffid:ffid,insta:insta});await veriyiKaydet();alert("Kayıt oldun! 🔥");sekmeDegistir('giris');document.getElementById("gTakim").value=takim;}
+function girisYap(){let takim=document.getElementById("gTakim").value.trim();let sifre=document.getElementById("gSifre").value;if(takim==="FFArenaTR"&&sifre==="admin123"){document.getElementById("girisHata").style.display="none";document.getElementById("girisBasarili").style.display="none";document.getElementById("patronPanel").style.display="block";ayarlariUygula();listele();return;}let bulunan=hesaplar.find(h=>h.takim.toLowerCase()===takim.toLowerCase()&&h.sifre===sifre);if(bulunan){document.getElementById("girisHata").style.display="none";document.getElementById("patronPanel").style.display="none";document.getElementById("girisBasarili").style.display="block";document.getElementById("hosgeldinAd").innerText=bulunan.takim;document.getElementById("girisBilgi").innerText="Lider: "+bulunan.lider+" | FF ID: "+bulunan.ffid+" | Instagram: "+bulunan.insta;}else{document.getElementById("girisHata").style.display="block";}}
+function cikisYap(){document.getElementById("girisBasarili").style.display="none";document.getElementById("patronPanel").style.display="none";document.getElementById("gTakim").value="";document.getElementById("gSifre").value="";}
+function odaAc(){let girilen=document.getElementById("odaSifre").value;if(girilen===ayarlar.odaSifre){document.getElementById("odaIcerik").style.display="block";document.getElementById("sifreHata").style.display="none";}else{document.getElementById("sifreHata").style.display="block";document.getElementById("odaIcerik").style.display="none";}}
+async function takimEkle(){let ad=document.getElementById("yeniTakim").value.trim();let puan=parseInt(document.getElementById("yeniPuan").value)||0;if(!ad){alert("Takım adı yaz!");return;}takimlar.push({ad:ad,puan:puan});await veriyiKaydet();document.getElementById("yeniTakim").value="";document.getElementById("yeniPuan").value="";listele();}
+async function takimSil(index){takimlar.splice(index,1);await veriyiKaydet();listele();}
+async function tumunuSil(){if(confirm("Hepsini silmek istiyor musun?")){takimlar=[];await veriyiKaydet();listele();}}
+function listele(){takimlar.sort((a,b)=>b.puan-a.puan);let liste=document.getElementById("siralamaListe");let adminListe=document.getElementById("adminListe");document.getElementById("takimSayisi").innerText=takimlar.length;if(takimlar.length===0){liste.innerHTML='<p style="color:#888;font-size:13px">Henüz takım eklenmedi.</p>';if(adminListe)adminListe.innerHTML='';return;}let html="";let adminHtml="";takimlar.forEach((t,i)=>{let madalya=i===0?"🥇":i===1?"🥈":i===2?"🥉":"";html+=`<div class="ff-row"><span>${i+1}. ${t.ad} ${madalya}</span><span>${t.puan} Puan</span></div>`;adminHtml+=`<div class="ff-row"><span>${i+1}. ${t.ad} - ${t.puan} Puan</span><button onclick="takimSil(${i})" style="background:#333;color:white;border:none;padding:5px 10px;border-radius:8px;cursor:pointer">Sil ❌</button></div>`;});liste.innerHTML=html;if(adminListe)adminListe.innerHTML=adminHtml;}
+function say(){if(!hedefTarih)return;let fark=hedefTarih-new Date();if(fark<0){document.getElementById("sayac").innerHTML="🔴 TURNUVA BAŞLADI!";}else{let g=Math.floor(fark/86400000);let s=Math.floor(fark%86400000/3600000);let d=Math.floor(fark%3600000/60000);let sn=Math.floor(fark%60000/1000);document.getElementById("sayac").innerHTML="⏳ "+g+" Gün "+s+" Saat "+d+" Dk "+sn+" Sn";}}
+setInterval(say,1000);say();veriyiCek();
 </script>
 </body>
 </html>
